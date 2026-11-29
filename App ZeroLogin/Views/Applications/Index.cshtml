@@ -1,0 +1,62 @@
+﻿@model IEnumerable<App_ZeroLogin.Models.RegisteredApplication>
+@{
+    ViewData["Title"] = "Registered Applications";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Registered Applications</h2>
+        <a asp-action="Create" class="btn btn-primary">+ Register New Application</a>
+    </div>
+
+    @if (TempData["NewClientSecret"] != null)
+    {
+        <div class="alert alert-warning border-warning">
+            <h5>Credentials Generated for @TempData["NewAppName"]</h5>
+            <p class="mb-1">Copy your Client Secret now. <strong>It will not be shown again.</strong></p>
+            <div><strong>Client ID:</strong> <code>@TempData["NewClientId"]</code></div>
+            <div><strong>Client Secret:</strong> <code>@TempData["NewClientSecret"]</code></div>
+        </div>
+    }
+
+    <table class="table table-bordered table-striped align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Application Name</th>
+                <th>Client ID</th>
+                <th>Callback URL</th>
+                <th>Created (UTC)</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var app in Model)
+            {
+                <tr>
+                    <td>@app.ApplicationName</td>
+                    <td><code>@app.ClientId</code></td>
+                    <td><code>@app.CallbackUrl</code></td>
+                    <td>@app.CreatedDate.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>
+                        <span class="badge @(app.IsActive ? "bg-success" : "bg-secondary")">
+                            @(app.IsActive ? "Active" : "Inactive")
+                        </span>
+                    </td>
+                    <td class="d-flex gap-2">
+                        <form asp-action="ToggleStatus" asp-route-id="@app.Id" method="post">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-sm @(app.IsActive ? "btn-outline-danger" : "btn-outline-success")">
+                                @(app.IsActive ? "Deactivate" : "Activate")
+                            </button>
+                        </form>
+                        <form asp-action="RotateSecret" asp-route-id="@app.Id" method="post">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-sm btn-outline-warning">Rotate Secret</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

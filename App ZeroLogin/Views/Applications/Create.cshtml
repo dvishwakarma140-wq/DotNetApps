@@ -1,0 +1,23 @@
+﻿@model App_ZeroLogin.Models.RegisterApplicationViewModel
+@{
+    ViewData["Title"] = "Register Application";
+}
+
+<div class="container mt-4" style="max-width: 600px;">
+    <h2>Register External Application</h2>
+    <form asp-action="Create" method="post" class="mt-3">
+        @Html.AntiForgeryToken()
+        <div class="mb-3">
+            <label asp-for="ApplicationName" class="form-label"></label>
+            <input asp-for="ApplicationName" class="form-control" placeholder="e.g. School Management" />
+            <span asp-validation-for="ApplicationName" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="CallbackUrl" class="form-label"></label>
+            <input asp-for="CallbackUrl" class="form-control" />
+            <span asp-validation-for="CallbackUrl" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-success">Generate Credentials</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

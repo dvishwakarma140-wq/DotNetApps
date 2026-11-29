@@ -1,0 +1,20 @@
+﻿@model App_ZeroLogin.Models.PostRedirectViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Redirecting...</title>
+</head>
+<body onload="document.forms[0].submit()">
+    <p>Authenticating with application, please wait...</p>
+    <form method="post" action="@Model.CallbackUrl">
+        <input type="hidden" name="token" value="@Model.Token" />
+        <input type="hidden" name="state" value="@Model.State" />
+        <noscript>
+            <button type="submit">Continue</button>
+        </noscript>
+    </form>
+</body>
+</html>

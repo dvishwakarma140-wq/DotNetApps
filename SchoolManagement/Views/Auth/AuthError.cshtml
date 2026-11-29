@@ -1,0 +1,17 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Authentication Error</title>
+    <link rel="stylesheet" href="https://jsdelivr.net" />
+</head>
+<body class="p-4">
+    <div class="alert alert-danger">
+        <h5>Authentication Failed</h5>
+        <p>@ViewBag.Error</p>
+        <button class="btn btn-secondary btn-sm" onclick="window.close()">Close Window</button>
+    </div>
+</body>
+</html>

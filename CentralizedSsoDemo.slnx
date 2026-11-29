@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="App ZeroLogin/App ZeroLogin.csproj" />
+  <Project Path="SchoolManagement/SchoolManagement.csproj" />
+</Solution>

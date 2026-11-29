@@ -1,0 +1,34 @@
+﻿@{
+    ViewData["Title"] = "School Management Login";
+}
+
+<div class="container mt-5 text-center">
+    <h2>School Management Portal</h2>
+    <p class="text-muted">Sign in using your centralized student/staff account.</p>
+
+    <button id="btnZeroLogin" class="btn btn-primary btn-lg mt-3">
+        Login with App ZeroLogin
+    </button>
+</div>
+
+<script>
+    document.getElementById("btnZeroLogin").addEventListener("click", function() {
+        const width = 450, height = 550;
+        const left = (screen.width - width) / 2;
+        const top = (screen.height - height) / 2;
+
+        window.open(
+            "@Html.Raw(ViewBag.LoginUrl)",
+            "ZeroLoginPopup",
+            `width=${width},height=${height},top=${top},left=${left},resizable=yes,scrollbars=yes`
+        );
+    });
+
+    // Listen for completion message from popup
+    window.addEventListener("message", function(event) {
+        if (event.origin !== window.location.origin) return;
+        if (event.data === "SSO_LOGIN_SUCCESS") {
+            window.location.href = "/Dashboard/Index";
+        }
+    });
+</script>

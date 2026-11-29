@@ -1,0 +1,20 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Successful</title>
+</head>
+<body>
+    <p>Authentication successful. Closing window...</p>
+    <script>
+            if (window.opener && !window.opener.closed) {
+                window.opener.postMessage("SSO_LOGIN_SUCCESS", window.location.origin);
+                window.close();
+            } else {
+                window.location.href = "/Dashboard/Index";
+            }
+    </script>
+</body>
+</html>
